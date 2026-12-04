@@ -41,7 +41,9 @@ enum L {
     static let consentManualTitle = t("consent.manual.title", "说明书")
     static let consentManualRead = t("consent.manual.read", "我已阅读")
     static let consentConfirmButton = t("consent.confirm.button", "点击同意")
-    static let consentConfirmPending = t("consent.confirm.pending", "点击同意（%d 项待确认）")
+    static func consentConfirmPending(_ count: Int) -> String {
+        fmt("consent.confirm.pending", "点击同意（%d 项待确认）", count)
+    }
     static let consentConfirmTitle = t("consent.confirm.dialog.title", "确认授权内容")
     static let consentConfirmMessage = t("consent.confirm.dialog.message", "确认后，系统仅会就下列项目请求读取权限；其余项目保持关闭，且不会上传。")
     static let consentConfirmAction = t("consent.confirm.dialog.action", "确认并生效")
@@ -53,6 +55,10 @@ enum L {
     static let consentBadgeRead = t("consent.badge.read", "已阅读")
     static let consentNeedReadManual = t("consent.need.read.manual", "先看说明书再开启")
     static let consentManualWhat = t("consent.manual.what", "用途")
+    static let consentManualSource = t("consent.manual.source", "来源")
+    static let consentManualLocal = t("consent.manual.local", "处理")
+    static let consentManualRetention = t("consent.manual.retention", "保留")
+    static let consentManualRevoke = t("consent.manual.revoke", "撤回")
     static let consentPolicyButton = t("consent.policy.button", "查看《隐私与使用说明书》")
     static let consentPolicyTitle = t("consent.policy.title", "隐私与使用说明书")
     static let consentPolicyBody = t("consent.policy.body", """

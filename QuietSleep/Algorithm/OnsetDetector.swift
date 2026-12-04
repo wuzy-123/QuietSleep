@@ -268,6 +268,7 @@ public struct OnsetDetector: Sendable {
 
     private struct Assessment {
         var result: OnsetDetectionResult
+        var evidenceStart: Date
         var snapshot: OnsetSnapshot?
     }
 

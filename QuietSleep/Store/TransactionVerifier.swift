@@ -114,12 +114,13 @@ public enum TransactionOwnership: String, Sendable, Equatable {
     /// 通过 Apple 家庭共享获得。
     case familyShared
 
-    /// 从 StoreKit 原始枚举映射。
-    init(_ raw: Product.InAppOwnershipType) {
+    /// 从 StoreKit 原始值映射（字符串形式，SDK 无关——不同 SDK 版本
+    /// 的枚举类型名有差异，用 description 映射最稳）。
+    init(_ raw: String) {
         switch raw {
-        case .purchased: self = .purchased
-        case .familyShared: self = .familyShared
-        @unknown default: self = .purchased
+        case "purchased": self = .purchased
+        case "familyShared": self = .familyShared
+        default: self = .purchased
         }
     }
 }
@@ -402,7 +403,7 @@ public final class TransactionVerifier {
         }
 
         // 7) 绑定一致性评估。
-        let ownership = TransactionOwnership(transaction.inAppOwnershipType)
+        let ownership = TransactionOwnership(String(describing: transaction.inAppOwnershipType))
         let binding = assessBinding(transaction: transaction, claims: claims, ownership: ownership)
         if binding == .conflict {
             let rejection = TransactionRejection(

@@ -22,7 +22,7 @@ jobs:
 
       - name: 选择可用模拟器
         run: |
-          DEST=$(xcrun simctl list devices available | grep -o 'iPhone [0-9]*' | head -1 | tr -d ' ')
+          DEST=$(xcrun simctl list devices available | grep -o 'iPhone [0-9]*' | head -1 )
           echo "destination=$DEST" >> $GITHUB_ENV
           echo "使用模拟器: $DEST"
 

@@ -98,7 +98,7 @@ public struct DoseController {
     // MARK: 会话控制
 
     /// 开始新夜：重置全夜累计与会话。
-    public func startNewNight(at now: Date) {
+    public mutating func startNewNight(at now: Date) {
         nightlyTotalMinutes = 0
         sessionMinutes = 0
         sessionStart = now
@@ -107,7 +107,7 @@ public struct DoseController {
 
     /// 尝试开启新会话（在全夜累计未达上限时）。
     /// - Returns: 是否允许开启。
-    public func tryStartSession(at now: Date) -> Bool {
+    public mutating func tryStartSession(at now: Date) -> Bool {
         guard nightlyTotalMinutes < limits.maxNightlyMinutes else { return false }
         guard sessionStart == nil else { return false }
         sessionStart = now
@@ -116,7 +116,7 @@ public struct DoseController {
 
     /// 记录已消耗分钟数。
     /// - Returns: true 表示触达到限（应触发关闭）。
-    public func recordMinutes(_ minutes: Int, at now: Date) -> Bool {
+    public mutating func recordMinutes(_ minutes: Int, at now: Date) -> Bool {
         guard let start = sessionStart else { return false }
         let elapsed = Int(max(0, now.timeIntervalSince(start) / 60.0))
         let actual = min(minutes, max(0, elapsed))

@@ -156,7 +156,9 @@ enum L {
     static func playbackDoseRemaining(_ minutes: Int) -> String {
         fmt("playback.dose.remaining", "剩余 %d 分钟", minutes)
     }
-    static let playbackDoseUsed = t("playback.dose.used", "已用 %d 分钟")
+    static func playbackDoseUsed(_ minutes: Int) -> String {
+        fmt("playback.dose.used", "已用 %d 分钟", minutes)
+    }
     static func playbackDoseCap(_ cap: Int) -> String {
         fmt("playback.dose.cap", "上限 %d 分钟", cap)
     }
@@ -218,11 +220,17 @@ enum L {
     static let trendsDeleteAllTitle = t("trends.delete.all.title", "清除全部本地记录？")
     static let trendsDeleteAllMessage = t("trends.delete.all.message", "将删除本机保存的全部夜间记录，且无法恢复。此操作不可撤销。")
     static let trendsExport = t("trends.export", "导出到本机")
-    static let trendsExportDone = t("trends.export.done", "已导出到本机文件：%@")
+    static func trendsExportDone(_ name: String) -> String {
+        fmt("trends.export.done", "已导出到本机文件：%@", name)
+    }
     static let trendsExportFailed = t("trends.export.failed", "导出失败，请稍后再试")
     static let trendsLocalOnly = t("trends.local.only", "所有记录仅保存在本机，不会上传。")
-    static let trendsNightCount = t("trends.night.count", "共 %d 夜")
-    static let trendsAverage = t("trends.average", "平均 %d 分钟")
+    static func trendsNightCount(_ nights: Int) -> String {
+        fmt("trends.night.count", "共 %d 夜", nights)
+    }
+    static func trendsAverage(_ minutes: Int) -> String {
+        fmt("trends.average", "平均 %d 分钟", minutes)
+    }
     static let trendsDeleteConfirmHint = t("trends.delete.hint", "删除前需要确认")
 
     static func trendsRowTitle(_ date: Date) -> String {
@@ -230,6 +238,13 @@ enum L {
         formatter.locale = Locale(identifier: "zh_Hans_CN")
         formatter.dateFormat = "M月d日"
         return formatter.string(from: date)
+    }
+
+    /// 列表行详情：输出时长 + 主观评分（缺失时显示"未评分"）。
+    static func trendsRowDetail(_ deliveredMinutes: Int, _ subjectiveScore: Int?) -> String {
+        let scoreText = subjectiveScore.map { fmt("trends.row.score", "评分 %d", $0) }
+            ?? t("trends.row.noscore", "未评分")
+        return fmt("trends.row.detail", "输出 %d 分钟 · %@", deliveredMinutes, scoreText)
     }
 
     // MARK: - 设置

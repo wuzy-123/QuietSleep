@@ -1,0 +1,56 @@
+# GitHub Actions 云构建（备选路径 · 无 Mac 方案）
+#
+# 适用：仓库设为 public 时 macOS runner 免费不限量（私有仓库 2000 分钟/月，
+# macOS 按 10× 计费 ≈ 200 真实分钟/月）。
+# 触发：push 到 main 或手动触发；每次运行 = 编译 + 36 测试。
+# TestFlight 上传：GitHub Actions 不托管签名，本 workflow 只到"编译+测试"；
+# 需要上传 TestFlight 时用 codemagic.yaml（签名托管开箱即用）。
+
+name: Build & Test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: macos-latest        # Apple Silicon runner
+    timeout-minutes: 60
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 XcodeGen
+        run: brew install xcodegen
+
+      - name: 生成 Xcode 工程
+        run: xcodegen generate
+        # project.yml 在仓库根目录
+
+      - name: 编译
+        run: |
+          set -e
+          xcodebuild build \
+            -project QuietSleep.xcodeproj \
+            -scheme QuietSleep \
+            -destination 'platform=iOS Simulator,name=iPhone 15' \
+            -quiet
+
+      - name: 运行 36 个单元测试
+        run: |
+          set -e
+          xcodebuild test \
+            -project QuietSleep.xcodeproj \
+            -scheme QuietSleep \
+            -destination 'platform=iOS Simulator,name=iPhone 15' \
+            -resultBundle build/TestResults.xcresult
+
+      - name: 上传测试结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: build/TestResults.xcresult
+          retention-days: 7

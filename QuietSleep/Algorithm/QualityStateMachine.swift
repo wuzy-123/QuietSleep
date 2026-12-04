@@ -118,12 +118,13 @@ public struct QualityStateMachine: Sendable {
     public mutating func processMinuteEvaluation(_ input: MinuteEvaluationInput, at now: Date) {
         guard currentState == .running else { return }
 
-        let event: QualityEvent = switch input {
-        case .stable:            return .stable
-        case .suspectedAwake:    return .suspectedAwake
-        case .clearAwake:        return .clearAwake
-        case .windowExpired:     return .windowExpired
-        case .insufficientData:  return .insufficientData
+        let event: QualityEvent
+        switch input {
+        case .stable:            event = .stable
+        case .suspectedAwake:    event = .suspectedAwake
+        case .clearAwake:        event = .clearAwake
+        case .windowExpired:     event = .windowExpired
+        case .insufficientData:  event = .insufficientData
         }
         eventLog.append(event)
 

@@ -144,12 +144,6 @@ public struct DoseController: Sendable {
         return false
     }
 
-    /// 当前全夜累计分钟数（只读）。
-    public var nightlyTotalMinutes: Int { nightlyTotalMinutes }
-
-    /// 当前会话已用分钟数（只读）。
-    public var sessionMinutes: Int { sessionMinutes }
-
     // MARK: 包络计算
 
     /// 渐入增益：elapsed 秒内的线性包络 [0, 1]。

@@ -20,13 +20,19 @@ jobs:
       - name: 生成 Xcode 工程
         run: xcodegen generate
 
+      - name: 选择可用模拟器
+        run: |
+          DEST=$(xcrun simctl list devices available | grep -o 'iPhone [0-9]*' | head -1 | tr -d ' ')
+          echo "destination=$DEST" >> $GITHUB_ENV
+          echo "使用模拟器: $DEST"
+
       - name: 编译
         run: |
           set -e
           xcodebuild build \
             -project QuietSleep.xcodeproj \
             -scheme QuietSleep \
-            -destination 'platform=iOS Simulator,name=iPhone 15' \
+            -destination "platform=iOS Simulator,name=${destination}" \
             -quiet
 
       - name: 运行 36 个单元测试
@@ -35,7 +41,7 @@ jobs:
           xcodebuild test \
             -project QuietSleep.xcodeproj \
             -scheme QuietSleep \
-            -destination 'platform=iOS Simulator,name=iPhone 15' \
+            -destination "platform=iOS Simulator,name=${destination}" \
             -resultBundle build/TestResults.xcresult
 
       - name: 上传测试结果

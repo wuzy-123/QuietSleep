@@ -83,14 +83,14 @@ public final class AudioEngine: AudioOutputEngine {
             guard isRunning else { return }
             targetGain = gain
             runEnvelope(durationSeconds: duration) { [weak self] elapsed in
-                self?.player?.volume = max(elapsed / duration, 0) * gain
+                self?.player?.volume = Float(max(elapsed / duration, 0) * Double(gain))
             }
         case .fadeOut(let duration):
             guard isRunning else { return }
             fadeOutStartGain = player?.volume ?? 0
             runEnvelope(durationSeconds: duration) { [weak self] elapsed in
                 let start = self?.fadeOutStartGain ?? 0
-                self?.player?.volume = max(start * (1 - elapsed / duration), 0)
+                self?.player?.volume = Float(max(start * (1 - elapsed / duration), 0))
             }
         case .hold(let gain):
             targetGain = gain

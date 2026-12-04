@@ -447,7 +447,7 @@ struct NightHistoryExportDocument: FileDocument {
         data = configuration.file.regularImport
     }
 
-    func fileWriting(configuration: WriteConfiguration) throws -> URL? {
-        try data.write(to: configuration.url)
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        FileWrapper(regularFileContents: data)
     }
 }

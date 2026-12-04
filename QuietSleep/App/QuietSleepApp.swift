@@ -15,7 +15,7 @@ import SwiftUI
 struct QuietSleepApp: App {
     @State private var consent = ConsentManager()
     @State private var dose = DoseSettings()
-    @State private var session = SessionController(driver: SimulatedQualitySession())
+    @State private var session = SessionController(driver: SimulatedQualitySession(dose: dose))
 
     var body: some Scene {
         WindowGroup {

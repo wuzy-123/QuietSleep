@@ -125,9 +125,13 @@ enum L {
     static let nightStart = t("night.start", "启动")
     static let nightStop = t("night.stop", "结束本次")
     static let nightExit = t("night.exit", "退出夜间模式")
-    static let nightConsentSummary = t("night.consent.summary", "已授权 %d 项数据")
+    static func nightConsentSummary(_ count: Int) -> String {
+        fmt("night.consent.summary", "已授权 %d 项数据", count)
+    }
     static let nightConsentNone = t("night.consent.none", "未授权任何数据 · 仅手动声景")
-    static let nightBaselinePending = t("night.baseline.pending", "基线未建立，还需 %d 夜")
+    static func nightBaselinePending(_ nights: Int) -> String {
+        fmt("night.baseline.pending", "基线未建立，还需 %d 夜", nights)
+    }
     static let nightBaselineReady = t("night.baseline.ready", "个人基线已就绪")
     static let nightBaselineReadyDetail = t("night.baseline.ready.detail", "已基于你最近 7 夜的记录建立个人参考区间。")
     static let nightBaselineHint = t("night.baseline.hint", "连续记录 7 夜后才会启用自动调节；在此之前可手动使用。")
@@ -149,7 +153,9 @@ enum L {
     static func playbackDoseHardNote(_ single: Int, _ nightly: Int) -> String {
         fmt("playback.dose.hard.note", "硬上限 %d / %d 分钟", single, nightly)
     }
-    static let playbackDoseRemaining = t("playback.dose.remaining", "剩余 %d 分钟")
+    static func playbackDoseRemaining(_ minutes: Int) -> String {
+        fmt("playback.dose.remaining", "剩余 %d 分钟", minutes)
+    }
     static let playbackDoseUsed = t("playback.dose.used", "已用 %d 分钟")
     static func playbackDoseCap(_ cap: Int) -> String {
         fmt("playback.dose.cap", "上限 %d 分钟", cap)

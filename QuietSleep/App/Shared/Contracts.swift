@@ -170,7 +170,7 @@ public enum QualityState: String, Codable, Sendable {
 }
 
 /// 触发状态迁移的原因，用于可解释性与日志。
-public enum QualityEvent: Equatable, Sendable {
+public enum QualityEvent: Equatable, Sendable, Codable {
     case onsetDetected
     case stable           // 持续稳定
     case suspectedAwake   // 疑似觉醒

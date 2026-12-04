@@ -66,7 +66,7 @@ public struct DoseStatePersist: Codable, Equatable, Sendable {
 ///   - 计算渐入/渐出音量包络；
 ///   - 跨夜累计持久化；
 ///   - 到限时回调通知状态机触发关闭。
-public struct DoseController: Sendable {
+public struct DoseController {
 
     /// 剂量约束（不可修改默认值，硬编码）。
     public let limits: DoseLimits

@@ -76,7 +76,12 @@ enum SwiftDataRecordMapper {
     /// 契约记录 → SwiftData 模型。
     static func makeModel(from record: NightRecord) throws -> NightRecordModel {
         let transitionsData = try encoder.encode(record.transitions)
-        let baselineData = record.baseline.map { try encoder.encode($0) } ?? Data()
+        let baselineData: Data
+        if let baseline = record.baseline {
+            baselineData = try encoder.encode(baseline)
+        } else {
+            baselineData = Data()
+        }
         return NightRecordModel(
             id: record.id,
             nightStart: record.nightStart,

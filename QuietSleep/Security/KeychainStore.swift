@@ -63,6 +63,8 @@ public enum ObfuscatedKeys {
     public static let slotBindingHistory = "ODM0PjM0PXQyMykuNSgj"
     /// 槽位：已签发邀请码台账 invitation.registry
     public static let slotInvitationRegistry = "MzQsMy47LjM1NHQoPz0zKS4oIw=="
+    /// 预期 Bundle Identifier（完整性自检用）。
+    public static let expectedBundleIdentifier = "Y29tLmppbmdtaWFuLnNsZWVw"
     /// 槽位：已处理交易 JWS 指纹 transaction.hashes
     public static let slotTransactionHashes = "Lig7NCk7OS4zNTR0MjspMj8p"
     /// 槽位：交易审计日志 audit.trail

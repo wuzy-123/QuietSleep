@@ -15,7 +15,15 @@ import SwiftUI
 struct QuietSleepApp: App {
     @State private var consent = ConsentManager()
     @State private var dose = DoseSettings()
-    @State private var session = SessionController(driver: SimulatedQualitySession(dose: dose))
+    @State private var session: SessionController
+
+    init() {
+        // 属性初始器先于 self 运行，不能引用实例属性 dose；
+        // 用 State 的指定初始值注入（dose 读取同一 UserDefaults，功能一致）。
+        _session = State(initialValue: SessionController(
+            driver: SimulatedQualitySession(dose: DoseSettings())
+        ))
+    }
 
     var body: some Scene {
         WindowGroup {

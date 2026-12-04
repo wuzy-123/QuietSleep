@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>静眠（QuietSleep）支持与帮助</title>
+<style>
+  :root {
+    --ink: #1F2933;
+    --ink-soft: #52606D;
+    --ink-faint: #7B8794;
+    --line: #E4E7EB;
+    --paper: #FFFFFF;
+    --mist: #F5F7FA;
+    --accent: #4C7BA6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.85;
+    font-size: 16px;
+  }
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 56px 28px 80px;
+  }
+  header.doc {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+  }
+  .doc-kicker {
+    font-size: 13px;
+    letter-spacing: 0.35em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .doc-sub {
+    margin-top: 10px;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .meta {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+  h2 {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 44px 0 14px;
+    padding-left: 12px;
+    border-left: 4px solid var(--accent);
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 26px 0 8px;
+  }
+  p { margin-bottom: 12px; color: var(--ink-soft); }
+  ul, ol { margin: 10px 0 14px 4px; color: var(--ink-soft); }
+  li { margin-bottom: 8px; }
+  .lead {
+    background: var(--mist);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .callout {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    background: var(--mist);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 18px 0;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .qa {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+  .qa h3 { margin-top: 0; }
+  .qa .a { color: var(--ink-soft); font-size: 15px; }
+  .kv {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 10px 16px;
+    font-size: 15px;
+    margin: 12px 0;
+  }
+  .kv dt { color: var(--ink-faint); font-weight: 600; }
+  .kv dd { color: var(--ink-soft); }
+  footer.doc {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+  @media (max-width: 640px) {
+    .page { padding: 36px 18px 60px; }
+    h1 { font-size: 23px; }
+    .kv { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; }
+    .page { max-width: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="doc">
+  <div class="doc-kicker">Support · 支持与帮助</div>
+  <h1>静眠（QuietSleep）支持与帮助</h1>
+  <p class="doc-sub">这里是静眠的使用说明、常见问题与免责声明。本应用是环境声掩蔽与放松助眠工具，<strong>不是医疗器械</strong>，仅供放松，不替代医疗建议。</p>
+  <p class="meta">版本：v1.0.0 · 最后更新：2026-12-03</p>
+</header>
+
+<h2>联系我们</h2>
+<dl class="kv">
+  <dt>电子邮件</dt>
+  <dd><a href="mailto:2225456274@qq.com">2225456274@qq.com</a></dd>
+  <dt>隐私政策</dt>
+  <dd><a href="privacy-policy.zh.html">privacy-policy.zh.html</a></dd>
+  <dt>响应说明</dt>
+  <dd>我们通过邮件提供支持；没有在线客服工单系统，请直接来信描述问题与设备型号、系统版本、App 版本。</dd>
+</dl>
+
+<h2>常见问题</h2>
+
+<div class="qa">
+  <h3>1. 静眠需要注册账号吗？</h3>
+  <p class="a">不需要。本应用没有账号体系，不需要邮箱、手机号或任何身份信息。数据只保存在你的 iPhone 上，不上传、无服务器。</p>
+</div>
+
+<div class="qa">
+  <h3>2. 为什么要求读取健康数据？可以不用吗？</h3>
+  <p class="a">可以完全不用。所有健康数据类别默认全部关闭；只开启你想用的那几项即可。全部关闭时，应用仍可作为纯手动声景工具使用——播放内置环境声、设定时与剂量上限，不读取任何健康数据。</p>
+</div>
+
+<div class="qa">
+  <h3>3. 我的健康数据存在哪里？</h3>
+  <p class="a">只存在你的 iPhone 上：夜间记录与趋势数据用 SwiftData 保存在应用沙盒；授权凭证等敏感信息用 Keychain 硬件加密保存。不上传、不云同步、不写回「健康」App。卸载应用即全部删除。</p>
+</div>
+
+<div class="qa">
+  <h3>4. 如何撤回授权或删除记录？</h3>
+  <p class="a">撤回：在「授权与隐私」中单独关闭某项，或点击「撤回全部授权」（二次确认，立即生效）；也可以在系统「健康」App 中调整。删除：在趋势页「删除这一夜」或「清除全部记录」。导出：在趋势页把全部记录导出到本机文件。</p>
+</div>
+
+<div class="qa">
+  <h3>5. 7 夜基线是什么？为什么要连续 7 夜？</h3>
+  <p class="a">个人基线基于你最近 7 夜的记录，在本机生成属于你自己的夜间参考区间（心率、活动、呼吸的中位数与波动范围）。连续 7 夜后才启用自动调节；在此之前可以手动使用。</p>
+</div>
+
+<div class="qa">
+  <h3>6. 单次 45 分钟、全夜 4 小时是什么意思？</h3>
+  <p class="a">这是剂量硬上限：任何设置都不能突破——单次干预最长 45 分钟，全夜累计最长 240 分钟。你可以在设置页把软上限调低（例如单次 20 分钟），但不能调高到超过硬上限。达到上限后声景会自动停止。</p>
+</div>
+
+<div class="qa">
+  <h3>7. 锁屏后还会播放吗？会一直响一整夜吗？</h3>
+  <p class="a">会。应用声明了后台音频模式，锁屏后继续播放低音量声景；但不会整夜一直响——达到单次或全夜剂量上限、或识别到明显觉醒时会自动渐弱停止。</p>
+</div>
+
+<div class="qa">
+  <h3>8. 恢复购买找不到订单怎么办？</h3>
+  <p class="a">请确认使用购买时的同一 Apple 账号登录，然后在设置页点击「恢复购买」。家庭版走 Apple 原生家庭共享：购买后同一家庭组（最多 6 人）的成员都可使用，无需邀请码，也不需要联网激活。</p>
+</div>
+
+<div class="qa">
+  <h3>9. 应用会联网吗？</h3>
+  <p class="a">默认不联网，夜间模式全程不联网。任何需要联网的可选操作都会先弹窗说明目的、字段、接收方与保存期限，由你确认「允许」后才执行。</p>
+</div>
+
+<div class="qa">
+  <h3>10. 适合什么人使用？</h3>
+  <p class="a">希望建立安静、规律睡前环境的一般成年人。孕妇、未满 18 周岁、装有心脏起搏器等植入式设备、有心肺或神经系统方面健康问题、听力不适者，使用前请咨询医生。白天嗜睡、长期入睡困难或夜间反复憋气醒来者，请及时就医，不要只依赖本应用。</p>
+</div>
+
+<h2>使用建议</h2>
+<ul>
+  <li>音量控制在舒适范围，不建议整夜佩戴耳机。</li>
+  <li>不要把设备放在枕头下或床上充电。</li>
+  <li>出现不适、耳鸣或头晕时请立即停止使用。</li>
+  <li>内置声景与音频均为已获授权素材。</li>
+</ul>
+
+<h2>免责声明</h2>
+<div class="callout">
+  <strong>静眠不是医疗器械，不是药品，不提供医疗建议。</strong>
+  它是一款环境声掩蔽与放松助眠工具，仅供放松，不替代医疗建议。
+</div>
+<ol>
+  <li><strong>产品性质：</strong>本应用是放松与环境声掩蔽工具，不是医疗器械、药品或诊疗工具，不用于疾病的判断、干预或缓解，不替代医生建议与药物。</li>
+  <li><strong>效果说明：</strong>不保证一定入睡，也不承诺任何使用效果。夜间状态判断基于消费级传感器与算法，准确率有限，仅供趋势参考，个体反应差异较大。</li>
+  <li><strong>适用人群：</strong>18 岁以下、孕期、装有心脏起搏器等植入式设备、有心肺或神经系统方面健康问题、听力不适者，使用前请咨询医生。</li>
+  <li><strong>安全使用：</strong>请遵守音量上限，不建议整夜佩戴耳机；不要把设备放在枕头下或床上充电；出现不适、耳鸣或头晕请立即停止。</li>
+  <li><strong>数据说明：</strong>所有健康数据默认不采集；经你逐项同意后仅在 iPhone 本机处理，默认不上传。本地记录可随时删除或导出。</li>
+  <li><strong>内容授权：</strong>内置声景与音频均为已获授权素材。</li>
+  <li><strong>责任限制：</strong>在法律允许范围内，本应用对间接损失不承担责任；依法不能免除的责任（包括人身损害、故意或重大过失、法定消费者权益）不予排除。</li>
+</ol>
+
+<footer class="doc">
+  <p>静眠 QuietSleep · 支持页 v1.0.0 · 最后更新于 2026-12-03</p>
+  <p>本页面为自包含文档（无外链样式或脚本依赖），可离线阅读与归档。</p>
+</footer>
+
+</div>
+</body>
+</html>

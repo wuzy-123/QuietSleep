@@ -115,7 +115,7 @@ public enum TransactionOwnership: String, Sendable, Equatable {
     case familyShared
 
     /// 从 StoreKit 原始枚举映射。
-    init(_ raw: Transaction.InAppOwnershipType) {
+    init(_ raw: Product.InAppOwnershipType) {
         switch raw {
         case .purchased: self = .purchased
         case .familyShared: self = .familyShared

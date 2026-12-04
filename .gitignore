@@ -1,0 +1,17 @@
+# 构建产物
+build/
+DerivedData/
+*.xcarchive
+*.xcresult
+
+# 工作区内部
+.workbuddy/
+__pycache__/
+*.pyc
+
+# 归档的旧脚本（保留本地，不入库）
+*.archived
+
+# 系统文件
+.DS_Store
+Thumbs.db

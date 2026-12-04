@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>静眠 · Windows 侧 UI 走查（模拟预览）</title>
+<style>
+:root{
+  --bg:#0C1014; --bgElevated:#141A20; --surface:#1A2128; --stroke:#26303A; --grid:#1F272F;
+  --text:#C9D2DA; --text2:#8D99A4; --text3:#626E79;
+  --accent:#4C7BA6; --accentMuted:#2F4E68; --caution:#A87C55; --destructive:#8C5A52;
+  --standby:#5D6A75; --opening:#7B93A6; --running:#6C9B84; --closing:#9C8568; --cooldown:#6A6E8A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#20262C;font-family:-apple-system,"PingFang SC","Segoe UI",sans-serif;color:var(--text);padding:24px}
+.phone{width:390px;margin:0 auto;background:var(--bg);border-radius:44px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.5);border:1px solid #333}
+.screen{display:none;padding:20px;min-height:780px}
+.screen.active{display:block}
+h2{font-size:17px;font-weight:600;margin-bottom:6px}
+.sub{font-size:12px;color:var(--text2);margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--stroke);border-radius:14px;padding:16px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--stroke)}
+.row:last-child{border-bottom:none}
+.k{font-size:14px}
+.v{font-size:13px;color:var(--text2)}
+.btn{display:block;width:100%;background:var(--accent);color:#0C1014;border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;margin-top:6px}
+.btn.ghost{background:transparent;border:1px solid var(--stroke);color:var(--text)}
+.btn.danger{background:transparent;border:1px solid var(--destructive);color:var(--destructive)}
+.tag{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:500}
+.tag.on{background:rgba(108,155,132,.18);color:#8FBF9F}
+.tag.off{background:rgba(98,110,121,.15);color:var(--text3)}
+.state{display:flex;align-items:center;gap:12px;padding:14px;background:var(--bgElevated);border-radius:12px;margin-bottom:10px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.meter{height:8px;background:var(--grid);border-radius:99px;overflow:hidden;margin-top:8px}
+.meter>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.note{font-size:11px;color:var(--text3);line-height:1.6;margin-top:10px}
+.tabs{display:flex;border-top:1px solid var(--stroke);background:var(--bgElevated)}
+.tab{flex:1;text-align:center;padding:12px 0 14px;font-size:11px;color:var(--text3);cursor:pointer;user-select:none}
+.tab.active{color:var(--text)}
+h3{font-size:13px;color:var(--text2);margin:14px 0 8px;font-weight:500}
+.chart{height:150px;background:var(--bgElevated);border-radius:12px;position:relative;overflow:hidden;border:1px solid var(--stroke)}
+.gline{position:absolute;left:0;right:0;height:1px;background:var(--grid)}
+h1{font-size:15px;text-align:center;margin:6px 0 2px}
+.time{font-size:34px;font-weight:300;text-align:center;letter-spacing:2px;margin:10px 0 18px}
+</style>
+</head>
+<body>
+<h1 style="text-align:center;color:#C9D2DA;margin-bottom:4px">静眠 · UI 走查（Windows 浏览器预览）</h1>
+<p style="text-align:center;color:#8D99A4;font-size:12px;margin-bottom:20px">配色/文案取自 QuietPalette.swift 与 QuietLocalization.swift 实际值 · 非真机渲染</p>
+
+<div class="phone">
+  <!-- 同意页 -->
+  <div class="screen active" id="s-consent">
+    <h2>隐私与使用说明书</h2>
+    <div class="sub">六类数据逐项授权 · 默认全部关闭 · 可随时撤回</div>
+    <div class="card">
+      <div class="row"><span class="k">睡眠分期</span><span class="tag off">未授权</span></div>
+      <div class="row"><span class="k">心率</span><span class="tag off">未授权</span></div>
+      <div class="row"><span class="k">心率变异性（HRV）</span><span class="tag off">未授权</span></div>
+      <div class="row"><span class="k">呼吸率</span><span class="tag off">未授权</span></div>
+      <div class="row"><span class="k">手腕温度</span><span class="tag off">未授权</span></div>
+      <div class="row"><span class="k">活动量</span><span class="tag off">未授权</span></div>
+    </div>
+    <div class="note">每项须先点开说明书并确认阅读，该项开关才可开启。数据只在 iPhone 本机处理与保存，不上传、无账号。</div>
+    <button class="btn">逐项同意后进入</button>
+  </div>
+
+  <!-- 夜间模式 -->
+  <div class="screen" id="s-night">
+    <h1>夜间模式</h1>
+    <div class="time">23:42</div>
+    <div class="card">
+      <div class="row"><span class="k">已授权数据</span><span class="v">3 项 · 活动量/心率/呼吸率</span></div>
+      <div class="row"><span class="k">个人基线</span><span class="v">已就绪（7 夜）</span></div>
+    </div>
+    <button class="btn">启动</button>
+    <button class="btn ghost" style="margin-top:10px">仅手动声景（无授权）</button>
+    <div class="note">界面已降低亮度，适合睡前操作。启动后在疑似入睡 0–90 分钟窗口内渐入播放。</div>
+  </div>
+
+  <!-- 播放控制 -->
+  <div class="screen" id="s-play">
+    <h2>播放控制</h2>
+    <div class="sub">状态机五态可视化 · 剂量剩余提示</div>
+    <div class="state"><span class="dot" style="background:var(--running)"></span><div><div class="k">运行中 · 稳定输出</div><div class="v">音量 42% · 包络渐入完成</div></div></div>
+    <div class="state"><span class="dot" style="background:var(--standby)"></span><div><div class="k">待机</div><div class="v">等待入睡检测</div></div></div>
+    <div class="state"><span class="dot" style="background:var(--opening)"></span><div><div class="k">开启中 · 渐入</div><div class="v">10–20 秒线性包络</div></div></div>
+    <div class="state"><span class="dot" style="background:var(--closing)"></span><div><div class="k">关闭中 · 渐出</div><div class="v">20–30 秒线性包络</div></div></div>
+    <div class="state"><span class="dot" style="background:var(--cooldown)"></span><div><div class="k">冷却期</div><div class="v">窗口结束 · 防重入</div></div></div>
+    <div class="card">
+      <div class="row"><span class="k">本次剩余</span><span class="v">12 分钟（上限 45）</span></div>
+      <div class="meter"><i style="width:73%"></i></div>
+      <div class="row" style="margin-top:10px"><span class="k">全夜剩余</span><span class="v">86 分钟（上限 240）</span></div>
+      <div class="meter"><i style="width:64%;background:var(--caution)"></i></div>
+    </div>
+    <div class="note">非医疗器械 · 仅供放松，不替代医疗建议。数据不足时输出"数据不足"事件而非误判。</div>
+  </div>
+
+  <!-- 趋势 -->
+  <div class="screen" id="s-trends">
+    <h2>睡眠趋势</h2>
+    <div class="sub">本地历史曲线 · 单夜删除 · 全部清除 · 本机导出</div>
+    <div class="card">
+      <div class="row"><span class="k">记录夜数</span><span class="v">7 夜</span></div>
+      <div class="row"><span class="k">平均输出</span><span class="v">38 分钟/夜</span></div>
+    </div>
+    <h3>输出时长趋势</h3>
+    <div class="chart">
+      <div class="gline" style="top:30%"></div><div class="gline" style="top:55%"></div><div class="gline" style="top:80%"></div>
+      <svg width="100%" height="150" viewBox="0 0 350 150" preserveAspectRatio="none">
+        <polyline points="20,95 80,70 140,82 200,55 260,64 320,48 340,58" fill="none" stroke="#4C7BA6" stroke-width="2"/>
+      </svg>
+    </div>
+    <button class="btn ghost">导出本机 JSON</button>
+    <button class="btn danger" style="margin-top:10px">清除全部记录（二次确认）</button>
+  </div>
+
+  <!-- 设置 -->
+  <div class="screen" id="s-settings">
+    <h2>设置</h2>
+    <div class="sub">授权管理 · 剂量上限 · 恢复购买</div>
+    <h3>授权管理</h3>
+    <div class="card">
+      <div class="row"><span class="k">睡眠分期</span><span class="tag on">已授权</span></div>
+      <div class="row"><span class="k">心率</span><span class="tag on">已授权</span></div>
+      <div class="row"><span class="k">活动量</span><span class="tag on">已授权</span></div>
+      <div class="row"><span class="k">呼吸率</span><span class="tag off">未授权</span></div>
+    </div>
+    <h3>剂量上限</h3>
+    <div class="card">
+      <div class="row"><span class="k">单次上限</span><span class="v">45 分钟（硬上限）</span></div>
+      <div class="row"><span class="k">全夜上限</span><span class="v">240 分钟（硬上限）</span></div>
+    </div>
+    <h3>购买</h3>
+    <div class="card">
+      <div class="row"><span class="k">当前权益</span><span class="v">买断版 · 终身</span></div>
+      <button class="btn ghost">恢复购买</button>
+    </div>
+    <div class="note">家庭共享：Apple 原生共享，最多 6 人 · 无邀请码 · 不联网激活。非医疗器械 · 仅供放松，不替代医疗建议。</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-s="s-consent">同意</div>
+    <div class="tab" data-s="s-night">夜间</div>
+    <div class="tab" data-s="s-play">播放</div>
+    <div class="tab" data-s="s-trends">趋势</div>
+    <div class="tab" data-s="s-settings">设置</div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.s).classList.add('active');
+}));
+</script>
+</body>
+</html>

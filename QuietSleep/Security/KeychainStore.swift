@@ -119,7 +119,7 @@ public enum Digest {
         }
         // 追加 64 位大端长度。
         for shift in stride(from: 56, through: 0, by: -8) {
-            data.append(UInt8truncatingIfNeeded: bitLength >> UInt64(shift))
+            data.append(UInt8(truncatingIfNeeded: bitLength >> UInt64(shift)))
         }
 
         var w = [UInt32](repeating: 0, count: 64)
@@ -433,7 +433,6 @@ public final class KeychainStore {
     /// 读取字符串；不存在时返回 nil。
     public func string(for slot: Slot) -> String? {
         guard let data = try? data(for: slot) else { return nil }
-        guard let data else { return nil }
         return String(data: data, encoding: .utf8)
     }
 
@@ -450,7 +449,6 @@ public final class KeychainStore {
     /// 读取可解码对象。
     public func codable<T: Decodable>(_ type: T.Type, for slot: Slot) -> T? {
         guard let data = try? data(for: slot) else { return nil }
-        guard let data else { return nil }
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         return try? decoder.decode(type, from: data)

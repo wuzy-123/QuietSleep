@@ -197,9 +197,7 @@ public final class IntegrityChecker {
     // MARK: 代码签名痕迹
 
     private func checkCodeSignaturePresence() -> IntegrityStatus? {
-        guard let bundleURL = bundle.bundleURL else {
-            return .degraded(reason: .codeSignatureMissing)
-        }
+        let bundleURL = bundle.bundleURL
         let codeSignatureURL = bundleURL
             .appendingPathComponent("_CodeSignature", isDirectory: true)
             .appendingPathComponent("CodeResources", isDirectory: false)
@@ -230,7 +228,7 @@ public final class IntegrityChecker {
         let candidates = collectCriticalResourcePaths()
         guard !candidates.isEmpty else {
             // 关键资源尚未随包落地：给出降级而非失败，同时不阻断使用。
-            return ResourceCheck(actualHashes: actualHashes, failure: .degraded(reason: .resourceMissing))
+            return ResourceCheckResult(actualHashes: actualHashes, failure: .degraded(reason: .resourceMissing))
         }
 
         var missing: [String] = []
@@ -243,20 +241,20 @@ public final class IntegrityChecker {
         }
 
         if !missing.isEmpty {
-            return ResourceCheck(actualHashes: actualHashes, failure: .degraded(reason: .resourceMissing))
+            return ResourceCheckResult(actualHashes: actualHashes, failure: .degraded(reason: .resourceMissing))
         }
 
         // 取基线并比对。
         guard let baseline = loadBaseline(expectedHashes: actualHashes) else {
-            return ResourceCheck(actualHashes: actualHashes, failure: .degraded(reason: .baselineUnavailable))
+            return ResourceCheckResult(actualHashes: actualHashes, failure: .degraded(reason: .baselineUnavailable))
         }
 
         for (path, hash) in actualHashes {
             if let expected = baseline[path], expected != hash {
-                return ResourceCheck(actualHashes: actualHashes, failure: .readOnly(reason: .resourceHashMismatch))
+                return ResourceCheckResult(actualHashes: actualHashes, failure: .readOnly(reason: .resourceHashMismatch))
             }
         }
-        return ResourceCheck(actualHashes: actualHashes, failure: nil)
+        return ResourceCheckResult(actualHashes: actualHashes, failure: nil)
     }
 
     /// 收集包内关键资源的相对路径。

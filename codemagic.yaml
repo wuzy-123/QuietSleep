@@ -1,13 +1,13 @@
 # Codemagic 云构建配置 —— 静眠 QuietSleep（无 Mac 方案 · 主路径）
 #
 # 使用前提：
-#   1. 仓库推送到 GitHub（public 或 private 均可，private 用免费 500 分钟/月）；
+#   1. 仓库推送到 GitHub（已完成：github.com/wuzy-123/QuietSleep）；
 #   2. Codemagic 用 GitHub 账号登录 → Add application → 选本仓库 → iOS App；
-#   3. App Store Connect API 密钥（TestFlight 发布必需）：
-#      ASC → 用户和访问 → 集成 → App Store Connect API → 团队密钥 →「+」
-#      名称随意，下载 .p8（只能下载一次），记下 Issuer ID 与 Key ID；
-#      Codemagic → Teams → Integrations → App Store Connect → 添加三个值；
-#   4. 首次构建选 publishing: testflight，证书由 Codemagic 自动管理。
+#   3. App Store Connect 集成（TestFlight 发布必需）：
+#      Codemagic → Teams → Integrations → App Store Connect → Manage keys
+#      添加 ASC 团队密钥（.p8 内容 + Issuer ID + Key ID），
+#      添加后 Codemagic 自动注入 $APP_STORE_CONNECT_* 环境变量；
+#   4. publishing 段已启用：构建成功后自动上传 TestFlight 内部测试组。
 #
 # 构建流程：XcodeGen 生成工程 → 编译 → 36 个测试 → Archive → 上传 TestFlight。
 
@@ -28,13 +28,20 @@ workflows:
         script: xcodegen generate
         # project.yml 在仓库根目录（QuietSleep/ 仓库根 = 本文件所在目录）
 
+      - name: 选择可用模拟器
+        script: |
+          # Codemagic runner 模拟器名不固定，动态取第一个可用 iPhone 模拟器
+          DEST=$(xcrun simctl list devices available | grep -o 'iPhone [0-9]*' | head -1)
+          echo "destination=$DEST" >> $CM_ENV
+          echo "使用模拟器: $DEST"
+
       - name: 编译
         script: |
           set -e
           xcodebuild build \
             -project QuietSleep.xcodeproj \
             -scheme QuietSleep \
-            -destination 'platform=iOS Simulator,name=iPhone 15' \
+            -destination "platform=iOS Simulator,name=${destination}" \
             -quiet
 
       - name: 运行 36 个单元测试
@@ -43,7 +50,7 @@ workflows:
           xcodebuild test \
             -project QuietSleep.xcodeproj \
             -scheme QuietSleep \
-            -destination 'platform=iOS Simulator,name=iPhone 15' \
+            -destination "platform=iOS Simulator,name=${destination}" \
             -resultBundle build/TestResults.xcresult
 
       - name: Archive（Release，供 TestFlight 上传）
@@ -62,12 +69,12 @@ workflows:
       - build/QuietSleep.xcarchive
 
     publishing:
-      # 首次构建建议先在 Codemagic 界面手动跑通；yaml 自动化在跑通后启用。
-      # 启用后每次构建自动上传 TestFlight（内部测试即时可用，外部需 Beta 审核）。
-      # 注意：发布自动化需要 App Store Connect API 密钥已配置（见文件头说明 3）。
-      # beta:
-      #   api_key: $APP_STORE_CONNECT_PRIVATE_KEY
-      #   key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
-      #   issuer_id: $APP_STORE_CONNECT_ISSUER_ID
-      #   notification_email: $DEVELOPER_EMAIL
-      #   groups: internal
+      # 构建成功后自动上传 TestFlight（内部测试组即时可用）。
+      # 前提：Codemagic 已配置 App Store Connect 集成（Teams → Integrations），
+      # $APP_STORE_CONNECT_* 变量由集成自动注入；notification_email 用开发者邮箱。
+      beta:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        notification_email: $DEVELOPER_EMAIL
+        groups: internal
